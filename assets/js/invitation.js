@@ -877,6 +877,44 @@
   }
   setupGreetingVideos();
 
+  // Booking dialogs are initialized again when returning through soft navigation.
+  var bookingController;
+  function setupBooking() {
+    if (bookingController) bookingController.abort();
+    bookingController = new AbortController();
+    var signal = bookingController.signal;
+    var section = document.getElementById('table-booking');
+    if (!section) return;
+    section.querySelectorAll('[data-booking-open]').forEach(function (button) {
+      var dialog = document.getElementById(button.dataset.bookingOpen);
+      if (!dialog) return;
+      button.addEventListener('click', function () { dialog.showModal(); }, { signal: signal });
+      dialog.querySelector('[data-booking-close]').addEventListener('click', function () { dialog.close(); }, { signal: signal });
+      dialog.addEventListener('click', function (event) {
+        if (event.target !== dialog) return;
+        var rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      }, { signal: signal });
+    });
+    var copyButton = section.querySelector('[data-booking-copy]');
+    var copyStatus = section.querySelector('[data-booking-copy-status]');
+    copyButton.addEventListener('click', async function () {
+      var account = section.querySelector('#booking-account');
+      try {
+        await navigator.clipboard.writeText(account.textContent);
+        copyStatus.textContent = 'Дансны дугаарыг хууллаа.';
+      } catch (error) {
+        var range = document.createRange();
+        range.selectNodeContents(account);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyStatus.textContent = 'Дансны дугаарыг сонголоо. Удаан дарж эсвэл Ctrl/Cmd+C ашиглан хуулна уу.';
+      }
+    }, { signal: signal });
+  }
+  setupBooking();
+
   // Animacionet kur seksionet hyjnë në ekran
   var reveal = function () {
     var items = [].slice.call(document.querySelectorAll('.rv:not(.in)'));
@@ -1059,6 +1097,7 @@
     setupHeroVideo();
     setupHeroRoulette();
     setupGreetingVideos();
+    setupBooking();
     setupMusicContext(nextDocument.querySelector('#bgm'));
     setupEventFilm();
     setupCountdown();

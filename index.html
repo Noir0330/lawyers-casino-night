@@ -162,6 +162,48 @@
 </ol>
 </section>
 
+<section class="sec sec-booking" id="table-booking" aria-labelledby="booking-heading">
+<header class="booking-heading rv">
+<p class="sec-kicker">Таны суудал · Таны үдэш</p>
+<h2 id="booking-heading">Ширээ захиалга</h2>
+<p>Түрүүлж захиалсан нь ширээгээ баталгаажуулна. Та эрт захиалбал ширээ болон суудал тань таныг хүлээж байх болно.</p>
+<p>Ширээ захиалгатай холбоотой мэдээллийг <a href="tel:99893932">99893932</a> дугаараас авна уу.</p>
+<p class="booking-contact">Шинэ жилийн ерөнхий мэдээлэл: <a href="tel:88003340">88003340</a></p>
+</header>
+<figure class="booking-plan rv">
+<button type="button" class="booking-plan-open" data-booking-open="seating-dialog" aria-haspopup="dialog" aria-controls="seating-dialog" aria-label="Ширээний байршлыг томруулж харах">
+<img src="/assets/images/event-seating-chart.png" width="1461" height="1076" loading="lazy" decoding="async" alt="Арга хэмжээний ширээ, суудлын байршлын зураг">
+<span>Ширээний байршлыг томруулж харах</span>
+</button>
+</figure>
+<div class="booking-payment rv">
+<div><h3>Суудлаа баталгаажуулаарай</h3><p>QPay QR код эсвэл дансаар таксаа төлнө үү.</p></div>
+<button type="button" class="booking-button" data-booking-open="payment-dialog" aria-haspopup="dialog" aria-controls="payment-dialog">Төлбөр төлөх</button>
+</div>
+
+<dialog class="booking-dialog" id="payment-dialog" aria-labelledby="payment-heading">
+<div class="booking-dialog-content">
+<header class="booking-dialog-head"><h2 id="payment-heading">Суудлаа баталгаажуулах</h2><button type="button" class="booking-close" data-booking-close aria-label="Төлбөрийн цонх хаах" autofocus>×</button></header>
+<p class="booking-dialog-intro">Доорх QR кодоор таксаа төлж суудлаа баталгаажуулна уу.</p>
+<img class="booking-qr" src="/assets/images/aoma-qr.jpg" width="300" height="300" loading="lazy" alt="Монголын Өмгөөлөгчдийн Холбооны төлбөр төлөх QPay QR код">
+<a class="booking-download" href="/assets/images/aoma-qr.jpg" download="aoma-qpay-qr.jpg">QR зураг хадгалах</a>
+<dl class="booking-bank">
+<div><dt>Хүлээн авагч</dt><dd>Монголын Өмгөөлөгчдийн Холбоо</dd></div>
+<div><dt>Төрийн банк · IBAN</dt><dd class="booking-account-row"><span id="booking-account">MN130034340702074896</span><button type="button" class="booking-copy" data-booking-copy aria-label="Дансны дугаар хуулах">Хуулах</button></dd></div>
+<div><dt>Гүйлгээний утга</dt><dd>Овог нэр, утасны дугаараа бичнэ үү.</dd></div>
+</dl>
+<p class="booking-copy-status" data-booking-copy-status role="status"></p>
+</div>
+</dialog>
+<dialog class="booking-dialog booking-map-dialog" id="seating-dialog" aria-labelledby="seating-heading">
+<div class="booking-dialog-content">
+<header class="booking-dialog-head"><h2 id="seating-heading">Ширээний байршил</h2><button type="button" class="booking-close" data-booking-close aria-label="Ширээний зураг хаах" autofocus>×</button></header>
+<p class="booking-dialog-intro">Зургийг хажуу тийш болон дээш, доош гүйлгэж үзнэ үү.</p>
+<div class="booking-map-scroll" tabindex="0" role="region" aria-label="Томруулсан ширээний зураг"><img src="/assets/images/event-seating-chart.png" width="1461" height="1076" loading="lazy" alt="Томруулсан ширээ, суудлын байршил"></div>
+</div>
+</dialog>
+</section>
+
 <section class="sec sec-loc casino-event-location" id="location" aria-labelledby="location-heading">
 <div class="casino-location-head rv"><p class="sec-kicker">Байршил</p><h2 id="location-heading">One Event Hall</h2><p class="addr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Улаанбаатар · 2026.12.25</p></div>
 <div class="casino-location-grid">
