@@ -980,31 +980,85 @@ body.roulette-dialog-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.casino-theme .casino-program-list li:first-child::before{animation:none}}
 
-/* Seating and payment stay together, with payment details opened on demand. */
-.casino-theme .sec-booking{max-width:980px;scroll-margin-top:24px}
-.booking-heading{max-width:720px;margin:0 auto 28px}
-.booking-heading h2{color:var(--accent);font:500 clamp(2.2rem,6vw,3.4rem)/1.15 var(--f-display)}
-.booking-heading>p:not(.sec-kicker){margin:16px 0 0;color:var(--muted);font-size:1rem;line-height:1.8}
-.booking-heading a,.booking-contact a{color:var(--ink);font-weight:700;text-underline-offset:4px;white-space:nowrap}
+.casino-theme .mobile-menu-panel{max-height:min(600px,65svh,calc(100svh - 120px));overscroll-behavior:contain}
+.mobile-menu-contacts{margin:16px 6px 0;padding-top:16px;border-top:1px solid rgba(243,202,104,.2)}
+.mobile-menu-contacts>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0;color:var(--ink);text-decoration:none}
+.mobile-menu-contacts>a+a{border-top:1px solid rgba(243,202,104,.08)}
+.mobile-menu-contacts span{color:var(--muted);font-size:.875rem;line-height:1.5}
+.mobile-menu-contacts strong{flex:none;color:var(--accent);font-size:1rem;line-height:1.5;font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.mobile-menu-contacts a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.mobile-menu-scroll-hint{position:fixed;z-index:3;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));width:32px;height:32px;transform:translateX(-50%);border:1px solid rgba(243,202,104,.5);border-radius:50%;background:#2b0712;color:var(--accent);box-shadow:0 3px 14px #0008;pointer-events:none}
+.mobile-menu-scroll-hint:not([hidden]){display:grid;place-items:center}
+.mobile-nav .mobile-menu-scroll-hint svg{width:20px;height:20px;animation:menu-scroll-hint 1.5s ease-in-out infinite}
+@keyframes menu-scroll-hint{0%,100%{transform:translateY(-2px);opacity:.65}50%{transform:translateY(2px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.mobile-nav .mobile-menu-scroll-hint svg{animation:none}}
+
+/* A compact booking page, with clear seating and payment information. */
+.casino-theme.tax-page{background:radial-gradient(ellipse at 85% 0,rgba(106,26,46,.18),transparent 45%),#160b12}
+.tax-page .global-fx,.tax-page .festive-backdrop{display:none}
+.tax-route{z-index:3;max-width:980px;margin:auto;padding:28px 32px 56px}
+.tax-route-head{margin:0 0 32px;text-align:left}
+.tax-route-back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.875rem;text-decoration:none}
+.tax-route-back:hover{color:var(--ink)}
+.tax-title-row{margin:16px 0 24px}
+.tax-route-head h1{color:var(--ink);font:500 clamp(2.4rem,5vw,3.25rem)/1.1 var(--f-display)}
+.tax-section-links{display:grid;grid-template-columns:1fr 1.08fr;gap:10px;max-width:420px}
+.tax-section-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 12px;border:1px solid rgba(243,202,104,.25);border-radius:12px;background:rgba(243,202,104,.04);color:var(--ink);font-size:.875rem;font-weight:600;line-height:1.4;text-decoration:none;transition:background .2s,border-color .2s}
+.tax-section-links svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tax-section-links a:hover{background:rgba(243,202,104,.1);border-color:rgba(243,202,104,.5)}
+.tax-route .tax-section-links .tax-payment-link{border-color:#efcb76;background:linear-gradient(135deg,#f5d993,#e7b957);color:#29150a;box-shadow:0 4px 18px rgba(231,185,87,.1)}
+.tax-route .tax-section-links .tax-payment-link:hover{background:#f6d990}
+.casino-theme .tax-route .sec{max-width:none;margin:0;padding:0;background:none;text-align:left;scroll-margin-top:24px}
+.tax-route .booking-heading{max-width:none;margin:0 0 24px;text-align:left}
+.tax-route .booking-heading h2{color:var(--ink);font:600 1.375rem/1.4 var(--f-body)}
+.tax-route .booking-heading>p{max-width:680px;margin:10px 0 0;color:var(--muted);font-size:1rem;line-height:1.7}
+.tax-contacts{display:grid;grid-template-columns:1fr 1fr;max-width:580px;margin-top:20px;border:1px solid rgba(243,202,104,.16);border-radius:12px;background:rgba(243,202,104,.035);overflow:hidden}
+.tax-contacts a{display:flex;flex-direction:column;gap:5px;padding:14px 18px;text-decoration:none}
+.tax-contacts a+a{border-left:1px solid rgba(243,202,104,.16)}
+.tax-contacts a:hover{background:rgba(243,202,104,.06)}
+.tax-contacts span{color:var(--muted);font-size:.875rem;line-height:1.4}
+.tax-contacts strong{color:var(--ink);font-size:1.125rem;letter-spacing:.045em;line-height:1.5}
 .booking-plan{margin:0}
-.booking-plan-open{display:block;width:100%;padding:10px;border:1px solid rgba(243,202,104,.32);border-radius:22px;background:var(--paper);color:var(--ink);font:inherit;cursor:zoom-in;overflow:hidden}
-.booking-plan-open img{display:block;width:100%;height:auto;border-radius:13px}
-.booking-plan-open span{display:block;padding:12px 8px 3px;color:var(--accent);font-size:.875rem}
-.booking-payment{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px;padding:24px;border:1px solid rgba(243,202,104,.24);border-radius:22px;background:linear-gradient(125deg,rgba(243,202,104,.09),rgba(43,8,17,.7));text-align:left}
-.booking-payment h3{font-size:1.125rem;font-weight:600}
-.booking-payment p{margin:7px 0 0;color:var(--muted);font-size:1rem}
-.booking-button{flex:none;min-height:48px;padding:12px 24px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#260711;font:700 1rem/1.5 var(--f-body);cursor:pointer}
-.booking-button:hover{background:#ffe0a1}
-.booking-contact{margin:22px 0 0;color:var(--muted);font-size:.875rem}
+.booking-plan-open{display:block;width:100%;padding:0;border:1px solid rgba(243,202,104,.2);border-radius:14px;background:#23141c;color:var(--ink);font:inherit;cursor:zoom-in;overflow:hidden}
+.booking-plan-open img{display:block;width:100%;height:auto}
+.booking-plan-open>span{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;font-size:.875rem;color:var(--muted)}
+.booking-plan-open b{color:var(--accent);font-weight:500}
+.casino-theme .tax-route .tax-payment{margin-top:36px;padding-top:32px;border-top:1px solid rgba(243,202,104,.17)}
+.tax-payment-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:1px solid rgba(243,202,104,.18);border-radius:16px;background:#23141c;overflow:hidden}
+.tax-qr-card,.tax-bank-card{padding:28px;min-width:0}
+.tax-bank-card{border-left:1px solid rgba(243,202,104,.16)}
+.tax-payment-grid h3{margin:0 0 20px;color:var(--ink);font-size:1rem;font-weight:600}
+.tax-qr-card{text-align:center}
+.tax-qr-card .booking-qr{width:min(100%,260px);margin-top:0}
+.tax-qr-card .booking-download{margin-bottom:0}
+.tax-bank-card .booking-bank{padding:0;border:0;background:transparent}
+.tax-bank-card .booking-bank>div+div{margin-top:24px}
+.tax-bank-card .booking-bank>div:last-child{padding:14px;border-radius:10px;background:rgba(243,202,104,.06)}
+.tax-bank-card .booking-bank>div:last-child dt{color:var(--accent)}
+.tax-route :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(max-width:720px){
+  .tax-route{padding:12px 20px 32px}
+  .tax-route-head{margin-bottom:28px}
+  .tax-title-row{margin:8px 0 20px}
+  .tax-route .booking-heading{margin-bottom:18px}
+  .tax-contacts a{padding:12px}
+  .tax-payment-grid{grid-template-columns:1fr}
+  .tax-qr-card,.tax-bank-card{padding:24px 20px}
+  .tax-bank-card{border-left:0;border-top:1px solid rgba(243,202,104,.16)}
+  .booking-plan-open>span{padding:12px;font-size:.875rem}
+}
 body:has(.booking-dialog[open]){overflow:hidden}
-.booking-dialog{width:min(520px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid rgba(243,202,104,.42);border-radius:24px;background:var(--paper);color:var(--ink);text-align:left;box-shadow:0 30px 100px #0009;overflow:auto;overscroll-behavior:contain}
-.booking-dialog::backdrop{background:rgba(8,2,4,.82);backdrop-filter:blur(6px)}
-.booking-dialog-content{padding:24px}
-.booking-dialog-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-24px -24px 0;padding:24px 24px 16px;background:var(--paper)}
-.booking-dialog-head h2{font:500 clamp(1.6rem,5vw,2rem)/1.2 var(--f-display);color:var(--accent)}
-.booking-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid rgba(243,202,104,.4);border-radius:50%;background:transparent;color:var(--ink);font:400 1.8rem/1 sans-serif;cursor:pointer}
-.booking-dialog-intro{margin:16px 0;color:var(--muted);font-size:1rem;line-height:1.7}
-.booking-dialog-head+.booking-dialog-intro{margin-top:0}
+.booking-dialog{width:min(1200px,calc(100% - 48px));height:min(900px,calc(100dvh - 48px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(243,202,104,.2);border-radius:16px;background:#160b12;color:var(--ink);text-align:left;box-shadow:0 30px 100px #0009;overflow:hidden}
+.booking-dialog::backdrop{background:rgba(8,2,4,.88);backdrop-filter:blur(6px)}
+.booking-dialog-content{display:flex;flex-direction:column;height:100%;padding:0}
+.booking-dialog-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(243,202,104,.14);background:#211219}
+.booking-dialog-head h2{margin:0;color:var(--ink);font:600 1.125rem/1.4 var(--f-body)}
+.booking-map-tools{display:flex;flex:none;gap:4px}
+.booking-close,.booking-zoom{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.booking-close:hover,.booking-zoom:hover{background:rgba(243,202,104,.1)}
+.booking-zoom[aria-pressed="true"]{color:var(--accent);background:rgba(243,202,104,.08)}
+.booking-map-tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.booking-map-dialog.is-zoomed .booking-zoom-plus{display:none}
 .booking-qr{display:block;width:min(100%,300px);height:auto;margin:20px auto 8px;background:#fff;border-radius:8px}
 .booking-download{display:block;width:fit-content;margin:0 auto 20px;padding:10px;color:var(--accent);font-size:.875rem;text-underline-offset:4px}
 .booking-bank{margin:0;padding:18px;border:1px solid rgba(243,202,104,.22);border-radius:16px;background:rgba(0,0,0,.16)}
@@ -1016,20 +1070,15 @@ body:has(.booking-dialog[open]){overflow:hidden}
 .booking-copy{flex:none;min-height:44px;padding:6px 10px;border:1px solid rgba(243,202,104,.4);border-radius:10px;background:transparent;color:var(--accent);font:600 .875rem var(--f-body);cursor:pointer}
 .booking-copy-status{margin:12px 0 0;color:var(--accent);font-size:.875rem}
 .booking-copy-status:empty{display:none}
-.booking-map-dialog{width:min(1200px,calc(100% - 32px))}
-.booking-map-scroll{max-height:65dvh;overflow:auto;overscroll-behavior:contain;border-radius:12px;background:#fff}
-.booking-map-scroll img{display:block;width:100%;min-width:1100px;height:auto;max-width:none}
-.sec-booking :is(button,a,[tabindex]):focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.booking-map-scroll{flex:1;min-height:0;padding:12px;overflow:auto;overscroll-behavior:contain}
+.booking-map-scroll img{display:block;width:100%;height:100%;max-width:none;object-fit:contain}
+.booking-map-dialog.is-zoomed .booking-map-scroll img{width:1461px;height:1076px;max-width:none;object-fit:fill}
+.sec-booking :is(button,a,[tabindex]):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:600px){
-  .casino-theme .sec-booking{padding-inline:16px}
-  .booking-heading{text-align:left}
-  .booking-plan-open{padding:6px;border-radius:16px}
-  .booking-payment{flex-direction:column;align-items:stretch;gap:18px;padding:20px}
-  .booking-button{width:100%}
-  .booking-contact{line-height:1.8}
-  .booking-dialog{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0;border-bottom:0}
-  .booking-dialog-content{padding:20px 20px max(24px,env(safe-area-inset-bottom))}
-  .booking-dialog-head{margin:-20px -20px 0;padding:20px 20px 16px}
+  .booking-dialog{width:100%;height:100dvh;margin:0;border:0;border-radius:0}
+  .booking-dialog-head{padding: max(8px,env(safe-area-inset-top)) 12px 8px}
+  .booking-dialog-head h2{font-size:1rem}
+  .booking-map-scroll{padding:8px 8px max(8px,env(safe-area-inset-bottom))}
 }
 
 /* Desktop navigation: a compact left dock with a separate brand orb. */

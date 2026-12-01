@@ -724,7 +724,7 @@
     var menuBackdrop = mobileNav.querySelector('.mobile-menu-backdrop');
     var menuClose = mobileNav.querySelector('.mobile-menu-close');
     if (!menuToggle || !menuPanel || !menuBackdrop || !menuClose) return;
-    menuToggle.setAttribute('aria-label', 'Дэлгэрэнгүй цэс: мэндчилгээ, тоглоом, dress code, хөтөлбөр, байршил');
+    menuToggle.setAttribute('aria-label', 'Дэлгэрэнгүй цэс: такс авах, мэндчилгээ, тоглоом, dress code, хөтөлбөр, байршил');
 
     var menuHead = menuPanel.querySelector('.mobile-menu-head');
     if (menuHead && !menuHead.querySelector('.mobile-menu-lead')) {
@@ -736,6 +736,32 @@
     [].slice.call(menuPanel.querySelectorAll('.mobile-menu-links a')).forEach(function (link) {
       var path = normalizeRoute(new URL(link.href, window.location.href).pathname);
       if (path === '/awards/' || path === '/lottery/') link.classList.add('is-featured');
+    });
+
+    var menuScrollHint = mobileNav.querySelector('.mobile-menu-scroll-hint');
+    if (!menuScrollHint) {
+      menuScrollHint = document.createElement('div');
+      menuScrollHint.className = 'mobile-menu-scroll-hint';
+      menuScrollHint.setAttribute('aria-hidden', 'true');
+      menuScrollHint.hidden = true;
+      menuScrollHint.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 7 6 6 6-6M6 13l6 6 6-6"></path></svg>';
+      mobileNav.appendChild(menuScrollHint);
+    }
+    var menuScrollingDown = false;
+    var lastMenuScrollTop = menuPanel.scrollTop;
+    var updateMenuScrollHint = function () {
+      var remaining = menuPanel.scrollHeight - menuPanel.clientHeight - menuPanel.scrollTop;
+      menuScrollHint.hidden = !mobileNav.classList.contains('is-open') || menuScrollingDown || remaining <= 12;
+    };
+    menuPanel.addEventListener('scroll', function () {
+      var scrollTop = Math.max(0, menuPanel.scrollTop);
+      if (scrollTop !== lastMenuScrollTop) menuScrollingDown = scrollTop > lastMenuScrollTop;
+      if (scrollTop <= 1) menuScrollingDown = false;
+      lastMenuScrollTop = scrollTop;
+      updateMenuScrollHint();
+    }, { passive: true, signal: signal });
+    if (document.fonts) document.fonts.ready.then(function () {
+      if (!signal.aborted) updateMenuScrollHint();
     });
 
     var menuNudgeTimer;
@@ -752,12 +778,19 @@
       menuToggle.setAttribute('aria-expanded', String(open));
       menuPanel.setAttribute('aria-hidden', String(!open));
       if (open) {
+        menuScrollingDown = false;
+        lastMenuScrollTop = menuPanel.scrollTop;
         menuPanel.removeAttribute('inert');
-        setTimeout(function () { menuClose.focus(); }, 50);
+        setTimeout(function () {
+          if (signal.aborted || !mobileNav.classList.contains('is-open')) return;
+          menuClose.focus();
+          updateMenuScrollHint();
+        }, 50);
       } else {
         menuPanel.setAttribute('inert', '');
         if (restoreFocus) menuToggle.focus();
       }
+      updateMenuScrollHint();
     };
     menuToggle.addEventListener('click', function () { setMenu(!mobileNav.classList.contains('is-open')); }, { signal: signal });
     menuBackdrop.addEventListener('click', function () { setMenu(false, true); }, { signal: signal });
@@ -786,7 +819,7 @@
         if (link.getAttribute('href') === '#' + currentId) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
-      menuToggle.classList.toggle('is-contextual', currentId !== 'top');
+      menuToggle.classList.toggle('is-contextual', currentId !== 'top' || normalizeRoute(window.location.pathname) === '/tax/');
     };
     var navTicking = false;
     window.addEventListener('scroll', function () {
@@ -797,6 +830,7 @@
     window.addEventListener('resize', function () {
       updateNav();
       if (window.innerWidth > 900 && mobileNav.classList.contains('is-open')) setMenu(false);
+      updateMenuScrollHint();
     }, { signal: signal });
     updateNav();
 
@@ -883,12 +917,28 @@
     if (bookingController) bookingController.abort();
     bookingController = new AbortController();
     var signal = bookingController.signal;
-    var section = document.getElementById('table-booking');
+    var section = document.querySelector('[data-booking-root]');
     if (!section) return;
     section.querySelectorAll('[data-booking-open]').forEach(function (button) {
       var dialog = document.getElementById(button.dataset.bookingOpen);
       if (!dialog) return;
-      button.addEventListener('click', function () { dialog.showModal(); }, { signal: signal });
+      var zoomButton = dialog.querySelector('[data-booking-zoom]');
+      var mapViewport = dialog.querySelector('.booking-map-scroll');
+      var setZoom = function (zoomed) {
+        dialog.classList.toggle('is-zoomed', zoomed);
+        zoomButton.setAttribute('aria-pressed', String(zoomed));
+        zoomButton.setAttribute('aria-label', zoomed ? 'Зургийг бүтнээр харах' : 'Зураг томруулах');
+        zoomButton.title = zoomButton.getAttribute('aria-label');
+        mapViewport.scrollLeft = zoomed ? (mapViewport.scrollWidth - mapViewport.clientWidth) / 2 : 0;
+        mapViewport.scrollTop = zoomed ? (mapViewport.scrollHeight - mapViewport.clientHeight) / 2 : 0;
+      };
+      if (zoomButton && mapViewport) zoomButton.addEventListener('click', function () {
+        setZoom(!dialog.classList.contains('is-zoomed'));
+      }, { signal: signal });
+      button.addEventListener('click', function () {
+        if (zoomButton && mapViewport) setZoom(false);
+        dialog.showModal();
+      }, { signal: signal });
       dialog.querySelector('[data-booking-close]').addEventListener('click', function () { dialog.close(); }, { signal: signal });
       dialog.addEventListener('click', function (event) {
         if (event.target !== dialog) return;
@@ -1060,11 +1110,12 @@
     if (path === '/artists') return '/artists/';
     if (path === '/menu') return '/menu/';
     if (path === '/tickets') return '/tickets/';
+    if (path === '/tax') return '/tax/';
     return path;
   }
   function isSoftRoute(pathname) {
     var path = normalizeRoute(pathname);
-    return path === '/' || path === '/artists/' || path === '/menu/' || path === '/tickets/';
+    return path === '/' || path === '/artists/' || path === '/menu/' || path === '/tickets/' || path === '/tax/';
   }
   function updateDescription(nextDocument) {
     var current = document.querySelector('meta[name="description"]');
