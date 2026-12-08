@@ -621,9 +621,23 @@
         navigationStateSaved = true;
       }
     }, true);
-    window.addEventListener('pagehide', function () {
-      if (!navigationStateSaved) saveMusicState(undefined, lastKnownMusicTime);
+
+    function pauseMusicOnBackground() {
+      if (navigationStateSaved) return;
+      lastKnownMusicTime = audio.currentTime;
+      musicShouldPlay = false;
+      audio.pause();
+      mbtn && mbtn.classList.remove('on');
+      saveMusicState(false, lastKnownMusicTime);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') pauseMusicOnBackground();
     });
+    window.addEventListener('pagehide', function () {
+      if (!navigationStateSaved) pauseMusicOnBackground();
+    });
+    window.addEventListener('pageshow', function () { navigationStateSaved = false; });
   }
 
   function setupMusicContext(sourceAudio) {
