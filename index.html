@@ -70,16 +70,12 @@
 <p class="sec-kicker">Монголын Өмгөөлөгчдийн Холбооны мэндчилгээ</p>
 <h2 id="director-greeting-heading">Ерөнхийлөгчийн мэндчилгээ</h2>
 </div>
-<!-- Видео бэлэн болоход data-video-src-д файлын зам, data-video-poster-т нүүр зургийн замыг оруулна. -->
-<button class="director-video-card rv" type="button" data-greeting-card data-video-src="" data-video-poster="" data-video-title="Ерөнхийлөгчийн мэндчилгээ">
-<span class="director-video-frame" aria-hidden="true">
-<span class="director-video-corner director-video-corner-top">♠</span>
-<span class="director-video-corner director-video-corner-bottom">♠</span>
-<span class="director-video-emblem"><img src="/assets/images/altan-denes-logo.png" width="210" height="210" alt=""></span>
-<span class="director-video-play"><svg viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg></span>
-<span class="director-video-status" data-greeting-status>Тун удахгүй</span>
-</span>
-</button>
+<div class="director-video-player rv">
+<video class="director-video-inline" data-greeting-video controls playsinline preload="none" poster="/assets/images/president-greeting-poster.jpg" width="1080" height="1920" aria-label="Ерөнхийлөгчийн мэндчилгээ">
+<source src="/assets/video/president-greeting.mp4" type="video/mp4">
+</video>
+<button class="director-video-toggle" data-greeting-toggle type="button" aria-label="Видео тоглуулах"><span class="director-video-play" aria-hidden="true"><svg class="director-video-icon-play" viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z"></path></svg><svg class="director-video-icon-pause" viewBox="0 0 24 24"><path d="M7 6h4v12H7zM14 6h4v12h-4z"></path></svg></span></button>
+</div>
 </section>
 
 <section class="sec sec-greetings" id="casino-experience" aria-labelledby="greetings-heading">
@@ -92,7 +88,6 @@
 <article class="greeting-card rv"><span class="greeting-card-visual"><span class="greeting-card-number">04</span><img class="greeting-card-asset greeting-card-asset-mystery" src="/assets/casino/3d/mystery-box.avif" loading="lazy" decoding="async" alt="Question and Answer асуулт"></span><span class="greeting-card-copy"><small>Асуулт хариулт</small><strong>Question and Answer</strong><em>Trivia challenge</em></span></article>
 <article class="greeting-card rv"><span class="greeting-card-visual"><span class="greeting-card-number">05</span><img class="greeting-card-asset greeting-card-asset-dice" src="/assets/casino/3d/dice.avif" loading="lazy" decoding="async" alt="Авхаалж самбаа сорьсон тоглоом"></span><span class="greeting-card-copy"><small>Авхаалж самбаа сорьсон тоглоом</small><strong>Tested One&apos;s Resourcefulness and Quick-Wittedness</strong><em>Team challenge</em></span></article>
 </div>
-<dialog class="greeting-dialog" data-greeting-dialog aria-labelledby="greeting-dialog-title"><div class="greeting-dialog-shell"><div class="greeting-dialog-head"><div><small>Видео мэндчилгээ</small><h2 id="greeting-dialog-title" data-greeting-title>Алтан Дэнс - 2026 Special Casino Night</h2></div><button type="button" class="greeting-dialog-close" data-greeting-close aria-label="Видео хаах"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"></path></svg></button></div><div class="greeting-video-frame"><video data-greeting-video controls playsinline preload="metadata"></video></div></div></dialog>
 </section>
 
 <section class="sec sec-invite" id="game-rules">

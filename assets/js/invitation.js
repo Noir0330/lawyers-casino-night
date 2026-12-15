@@ -856,72 +856,48 @@
   }
   setupMobileNav();
 
-  // Card-ийн data-video-src утга нэмэгдэхэд мэндчилгээний тоглуулагч автоматаар идэвхжинэ.
+  // Inline greetings pause the background music while playing.
   var greetingVideoController;
-  var activeGreetingDialog;
   function setupGreetingVideos() {
-    if (activeGreetingDialog && activeGreetingDialog.open) activeGreetingDialog.close();
-    activeGreetingDialog = null;
     if (greetingVideoController) greetingVideoController.abort();
     greetingVideoController = new AbortController();
     var signal = greetingVideoController.signal;
-    var dialog = document.querySelector('[data-greeting-dialog]');
-    var cards = [].slice.call(document.querySelectorAll('[data-greeting-card]'));
-    if (!dialog || !cards.length) return;
-    var video = dialog.querySelector('[data-greeting-video]');
-    var title = dialog.querySelector('[data-greeting-title]');
-    var closeButton = dialog.querySelector('[data-greeting-close]');
+    var video = document.querySelector('[data-greeting-video]');
+    if (!video) return;
+    var toggle = document.querySelector('[data-greeting-toggle]');
+    var player = video.closest('.director-video-player');
     var resumeMusic = false;
 
-    var closeDialog = function () {
-      if (dialog.open && typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
+    var syncToggle = function () {
+      if (player) player.classList.toggle('is-playing', !video.paused);
+      if (toggle) toggle.setAttribute('aria-label', video.paused ? 'Видео тоглуулах' : 'Видео түр зогсоох');
     };
-    var cleanUp = function () {
-      video.pause();
-      video.removeAttribute('src');
-      video.removeAttribute('poster');
-      video.load();
-      body.classList.remove('greeting-video-open');
-      activeGreetingDialog = null;
-      if (resumeMusic) playMusic();
+    if (toggle) toggle.addEventListener('click', function () {
+      if (video.paused) video.play().catch(function () {});
+      else video.pause();
+    }, { signal: signal });
+    video.addEventListener('play', syncToggle, { signal: signal });
+    video.addEventListener('pause', syncToggle, { signal: signal });
+    video.addEventListener('ended', syncToggle, { signal: signal });
+    syncToggle();
+
+    var restoreMusic = function () {
+      if (resumeMusic && musicShouldPlay) playMusic();
       resumeMusic = false;
     };
-
-    cards.forEach(function (card) {
-      var src = card.getAttribute('data-video-src') || '';
-      var status = card.querySelector('[data-greeting-status], .greeting-card-copy em');
-      if (!src) {
-        card.disabled = true;
-        card.setAttribute('aria-disabled', 'true');
-        return;
+    video.addEventListener('play', function () {
+      resumeMusic = Boolean(audio && !audio.paused && musicShouldPlay);
+      if (resumeMusic) {
+        audio.pause();
+        mbtn && mbtn.classList.remove('on');
       }
-      card.disabled = false;
-      card.removeAttribute('aria-disabled');
-      if (status) status.textContent = 'Видео үзэх';
-      card.setAttribute('aria-label', (card.getAttribute('data-video-title') || 'Видео мэндчилгээ') + ' үзэх');
-      card.addEventListener('click', function () {
-        var poster = card.getAttribute('data-video-poster') || '';
-        title.textContent = card.getAttribute('data-video-title') || 'Видео мэндчилгээ';
-        video.src = src;
-        if (poster) video.poster = poster;
-        else video.removeAttribute('poster');
-        resumeMusic = Boolean(audio && !audio.paused && musicShouldPlay);
-        if (resumeMusic) {
-          audio.pause();
-          mbtn && mbtn.classList.remove('on');
-        }
-        activeGreetingDialog = dialog;
-        body.classList.add('greeting-video-open');
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-        video.play().catch(function () {});
-      }, { signal: signal });
-    });
-    closeButton.addEventListener('click', closeDialog, { signal: signal });
-    dialog.addEventListener('click', function (event) { if (event.target === dialog) closeDialog(); }, { signal: signal });
-    dialog.addEventListener('close', cleanUp, { signal: signal });
-    dialog.addEventListener('cancel', function () { window.setTimeout(cleanUp, 0); }, { signal: signal });
+    }, { signal: signal });
+    video.addEventListener('pause', restoreMusic, { signal: signal });
+    video.addEventListener('ended', restoreMusic, { signal: signal });
+    signal.addEventListener('abort', function () {
+      video.pause();
+      restoreMusic();
+    }, { once: true });
   }
   setupGreetingVideos();
 
