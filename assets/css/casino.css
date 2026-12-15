@@ -583,6 +583,11 @@ body.roulette-dialog-open{overflow:hidden}
 .director-video-player.is-playing .director-video-icon-pause{display:block}
 .director-video-toggle:focus-visible{opacity:1!important;pointer-events:auto!important;outline:2px solid #f3ca68;outline-offset:4px}
 @media(hover:hover){.director-video-player.is-playing:hover .director-video-toggle{opacity:1;pointer-events:auto}}
+@media(max-width:720px){
+  .director-video-player{padding-top:12px;border:1px solid rgba(243,202,104,.5);border-radius:24px;background:#050203;box-shadow:0 38px 90px -55px #000}
+  .director-video-inline{width:100%;border:0;border-radius:12px 12px 22px 22px;box-shadow:none}
+  .director-video-toggle{top:calc(50% + 6px)}
+}
 .casino-theme .sec-cd::after{
   content:"";
   position:absolute;
